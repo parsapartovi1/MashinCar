@@ -4,6 +4,7 @@ from django.contrib.auth.base_user import BaseUserManager
 
 from django.contrib.auth.models import AbstractUser
 
+from vehicle.models import Vehicle
 from .choices import USER_ROLE_CHOICES
 
 from django.core.validators import MinValueValidator, MaxValueValidator
@@ -158,4 +159,24 @@ class Reviews(models.Model):
         auto_now=True,
     )
 
+class Favorifte(models.Model):
+    vehicleID = models.ForeignKey(
+        Vehicle,
+        on_delete=models.CASCADE,
+    )
+
+    userID = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+    )
+
+    created_at = models.DateTimeField(
+        verbose_name="creation date",
+        auto_now_add=True,
+    )
+
+    updated_at = models.DateTimeField(
+        verbose_name="last update",
+        auto_now=True,
+    )
 

@@ -35,8 +35,8 @@ class Country(models.Model):
 
 
 class Brand(models.Model):
-    brand_name=models.CharField(
-        verbose_name="brand name",
+    brand_name = models.CharField(
+     verbose_name="brand name",
     )
 
     logo=models.ImageField(
@@ -64,7 +64,7 @@ class Brand(models.Model):
 
     updated_at = models.DateTimeField(
         verbose_name="last update",
-        auto_now=True,
+        auto_now=True
     )
 
 
@@ -100,7 +100,7 @@ class Condition(models.Model):
     )
 
 
-class Image(models.Model):
+class VehicleImage(models.Model):
     image=models.ImageField(
         verbose_name="Image",
     )
@@ -145,7 +145,7 @@ class Vehicle(models.Model):
     )
 
     Image=models.ForeignKey(
-        Image,
+        VehicleImage,
         verbose_name="Image",
         on_delete=models.CASCADE,
     )
@@ -190,6 +190,11 @@ class Vehicle(models.Model):
         auto_now=True,
     )
 
+class PartImage(models.Model):
+    image=models.ImageField(
+        verbose_name="Image",
+    )
+
 class Part(models.Model):
     part=models.CharField(
         verbose_name="part name",
@@ -200,3 +205,10 @@ class Part(models.Model):
         verbose_name="part category",
         choices=PART_CATEGORY
     )
+
+    image=models.ForeignKey(
+        PartImage,
+        verbose_name="Part",
+        on_delete=models.CASCADE,
+    )
+
